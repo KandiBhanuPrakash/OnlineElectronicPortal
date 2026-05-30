@@ -24,4 +24,21 @@ public int updateProduct(ProductBean pb)
 	}
 	return rowCount;
 }
+public int reduceQuantity(String pcode, int qtyToBuy) {
+    int rowCount = 0;
+    try {
+        Connection con = DBConnect.getCon();
+        PreparedStatement pstmt = con.prepareStatement(
+            "UPDATE PRODUCT SET PQTY = PQTY - ? WHERE PCODE=? AND PQTY >= ?"
+        );
+        pstmt.setInt(1, qtyToBuy);
+        pstmt.setString(2, pcode);
+        pstmt.setInt(3, qtyToBuy); // ensure enough stock
+        rowCount = pstmt.executeUpdate();
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+    return rowCount;
 }
+}
+

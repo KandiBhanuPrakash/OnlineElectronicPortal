@@ -4,6 +4,7 @@ import java.io.Serializable;
 
 public class CustomerBean implements Serializable 
 {
+	
 private String c_uname,c_pwd,c_fname,c_lname,c_addr,c_mid,c_phno;
 
 public String getC_uname() {

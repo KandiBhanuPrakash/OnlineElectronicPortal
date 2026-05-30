@@ -668,5 +668,9 @@ body {
 .action.buy:hover {
   background: #2ecc71;
 }
-
-
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
