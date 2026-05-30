@@ -8,37 +8,63 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Insert title here</title>
+<title>Product Details</title>
+<link rel="stylesheet" type="text/css" href="./style.css">
 </head>
 <body>
-<center>
-<h1>
-<%
-AdminBean abean=(AdminBean)session.getAttribute("abean");
-ArrayList<ProductBean>al=(ArrayList<ProductBean>)session.getAttribute("productList");
+  <div class="product-box">
+    <h1>
+      <%
+        AdminBean abean = (AdminBean)session.getAttribute("abean");
+        ArrayList<ProductBean> al = (ArrayList<ProductBean>)session.getAttribute("productList");
 
-if(al.size()==0)
-{
-	out.println("Products are NOT available in the Inventory");
-}
-else
-{
-	out.println("Hello Mr"+ abean.getA_fname()+"these are your Product Details<br><br>");
-	
-	Iterator<ProductBean> i=al.iterator();
-	while(i.hasNext())
-	{
-	ProductBean	pb=i.next();
-	out.println(pb.getP_code()+" "+pb.getP_name()+" "+pb.getP_company()+" "+pb.getP_price()+" "+pb.getP_qty()+" "
-			
-	+"<a href='edit?pcode="+pb.getP_code()+"'>Edit</a>"+" "
-	+"<a href='delete?pcode="+pb.getP_code()+"'>Delete</a>"+"<br><br>");
-	}
-}
-%>
-<a href="AddProduct.html">Add Products</a><br><br>
- <a href="Logout">Logout</a><br><br>
-</h1>
+        if(al == null || al.size() == 0) {
+          out.println("Products are NOT available in the Inventory");
+        } else {
+          out.println("Hello Mr. " + abean.getA_fname() + ", these are your Product Details");
+        }
+      %>
+    </h1>
 
+    <%
+      if(al != null && al.size() > 0) {
+    %>
+    <table>
+      <tr>
+        <th>Code</th>
+        <th>Name</th>
+        <th>Company</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Actions</th>
+      </tr>
+      <%
+        Iterator<ProductBean> i = al.iterator();
+        while(i.hasNext()) {
+          ProductBean pb = i.next();
+      %>
+      <tr>
+        <td><%=pb.getP_code()%></td>
+        <td><%=pb.getP_name()%></td>
+        <td><%=pb.getP_company()%></td>
+        <td><%=pb.getP_price()%></td>
+        <td><%=pb.getP_qty()%></td>
+        <td>
+          <a href="edit?pcode=<%=pb.getP_code()%>" class="action">Edit</a>
+          <a href="delete?pcode=<%=pb.getP_code()%>" class="action delete">Delete</a>
+          <a href="buy?pcode=<%=pb.getP_code()%>" class="action">BUY</a>
+        </td>
+      </tr>
+      <%
+        }
+      %>
+    </table>
+    <% } %>
+
+    <div class="nav-links">
+      <a href="AddProduct.html">Add Products</a>
+      <a href="Logout">Logout</a>
+    </div>
+  </div>
 </body>
 </html>

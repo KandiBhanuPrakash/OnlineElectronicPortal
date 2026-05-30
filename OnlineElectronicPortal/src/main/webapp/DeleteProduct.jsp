@@ -6,9 +6,12 @@
 <head>
 <meta charset="ISO-8859-1">
 <title>Insert title here</title>
+<link rel="stylesheet" type="text/css" href="./style.css">
+
 </head>
 <body>
 <center>
+<div class="delete-box">
 <h1>
 <%
 AdminBean abean=(AdminBean)session.getAttribute("abean");
@@ -22,6 +25,6 @@ out.println(data +"<br><br>");
  <a href="view1">View Products</a><br><br>
  <a href="Logout">Logout</a><br><br>
 </h1>
-
+</div>
 </body>
 </html>

@@ -6,27 +6,29 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Insert title here</title>
+<title>Edit Product</title>
+<link rel="stylesheet" type="text/css" href="./style.css">
 </head>
 <body>
-<center>
-<h1>
- <%
- 
-AdminBean abean=(AdminBean)session.getAttribute("abean");
-ProductBean pb=(ProductBean)request.getAttribute("p_bean");
-out.println(abean.getA_fname()+"below is the data is available to EDIT<br><br>");
-  
- 
- %>
- <form action="update" method="post">
- Product Price <input type="text" name="pprice" value="<%=pb.getP_price() %>"><br><br>
-  Product Quantity <input type="text" name="pqty" value="<%=pb.getP_qty() %>"><br><br>
-  <input type="hidden" name="pcode" value="<%=pb.getP_code() %>"><br><br>
-  <input type="submit" value="Update">
- </form>
+  <div class="edit-box">
+    <h1>
+      <%
+        AdminBean abean = (AdminBean)session.getAttribute("abean");
+        ProductBean pb = (ProductBean)request.getAttribute("p_bean");
+        out.println("Hello " + abean.getA_fname() + ", below is the data available to EDIT");
+      %>
+    </h1>
+    <form action="update" method="post">
+      <input type="hidden" name="pcode" value="<%=pb.getP_code()%>">
 
-</h1>
+      <label for="price">Product Price</label>
+      <input type="text" id="price" name="pprice" value="<%=pb.getP_price()%>">
 
+      <label for="qty">Product Quantity</label>
+      <input type="text" id="qty" name="pqty" value="<%=pb.getP_qty()%>">
+
+      <button type="submit">Update</button>
+    </form>
+  </div>
 </body>
 </html>

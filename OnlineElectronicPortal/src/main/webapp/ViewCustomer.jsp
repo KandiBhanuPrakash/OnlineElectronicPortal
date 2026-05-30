@@ -7,37 +7,63 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Insert title here</title>
+<title>Customer Details</title>
+<link rel="stylesheet" type="text/css" href="./style.css">
 </head>
 <body>
-<center>
-<h1>
-<%
-CustomerBean cbean=(CustomerBean)session.getAttribute("cbean");
-ArrayList<CustomerBean>al=(ArrayList<CustomerBean>)session.getAttribute("customerList");
+  <div class="customer-box">
+    <h1>
+      <%
+        CustomerBean cbean = (CustomerBean)session.getAttribute("cbean");
+        ArrayList<CustomerBean> al = (ArrayList<CustomerBean>)session.getAttribute("customerList");
 
-if(al.size()==0)
-{
-	out.println("Customers are NOT available in the Inventory");
-}
-else
-{
-	out.println("Hello Mr"+ cbean.getC_fname()+"<br><br>");
-	
-	Iterator<CustomerBean> i=al.iterator();
-	while(i.hasNext())
-	{
-		CustomerBean cb=i.next();
-	out.println(cb.getC_uname()+" "+cb.getC_pwd()+" "+cb.getC_fname()+" "+cb.getC_lname()+" "+cb.getC_addr()+" "+cb.getC_mid()+" "+cb.getC_phno() +" "+ 
-			
-	"<a href='buy?C_uname="+cb.getC_uname()+"'>BUY</a>"+" "+"<br><br>");
-}
-}
-%>
-<a href="CustomerRegister.html">Add Customers</a><br><br>
- 
- <a href="Logout">Logout</a><br><br>
-</h1>
+        if(al == null || al.size() == 0) {
+          out.println("Customers are NOT available in the Inventory");
+        } else {
+          out.println("Hello Mr. " + cbean.getC_fname() + ", here are your Customer Details");
+        }
+      %>
+    </h1>
 
+    <%
+      if(al != null && al.size() > 0) {
+    %>
+    <table>
+      <tr>
+        <th>UserName</th>
+        <th>Password</th>
+        <th>FirstName</th>
+        <th>LastName</th>
+        <th>Address</th>
+        <th>Mail ID</th>
+        <th>Mobile</th>
+      </tr>
+      <%
+        Iterator<CustomerBean> i = al.iterator();
+        while(i.hasNext()) {
+          CustomerBean cb = i.next();
+      %>
+      <tr>
+        <td><%=cb.getC_uname()%></td>
+        <td><%=cb.getC_pwd()%></td>
+        <td><%=cb.getC_fname()%></td>
+        <td><%=cb.getC_lname()%></td>
+        <td><%=cb.getC_addr()%></td>
+        <td><%=cb.getC_mid()%></td>
+        <td><%=cb.getC_phno()%></td>
+       
+        </td>
+      </tr>
+      <%
+        }
+      %>
+    </table>
+    <% } %>
+
+    <div class="nav-links">
+      <a href="CustomerRegister.html">Add Customers</a>
+      <a href="Logout">Logout</a>
+    </div>
+  </div>
 </body>
 </html>

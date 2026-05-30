@@ -33,4 +33,25 @@ public ArrayList<ProductBean>reteriveProducts()
 	}
 	return al;
 }
+public ProductBean getProductByCode(String productCode) {
+    ProductBean pb = null;
+    try {
+        Connection con = DBConnect.getCon();
+        PreparedStatement pstmt = con.prepareStatement("SELECT * FROM PRODUCT WHERE p_code = ?");
+        pstmt.setString(1, productCode);
+        ResultSet rs = pstmt.executeQuery();
+        if(rs.next()) {
+            pb = new ProductBean();
+            pb.setP_code(rs.getString(1));
+            pb.setP_name(rs.getString(2));
+            pb.setP_company(rs.getString(3));
+            pb.setP_price(rs.getString(4));
+            pb.setP_qty(rs.getString(5));
+        }
+    } catch(Exception e) {
+        e.printStackTrace();
+    }
+    return pb;
+}
+
 }

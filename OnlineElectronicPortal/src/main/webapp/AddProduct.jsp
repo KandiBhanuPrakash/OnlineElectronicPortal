@@ -6,9 +6,12 @@
 <head>
 <meta charset="ISO-8859-1">
 <title>Insert title here</title>
+<link rel="stylesheet" type="text/css" href="./style.css">
+
 </head>
 <body>
 <center>
+<div class="success-box">
 <h1>
  <%
  
@@ -22,7 +25,7 @@
  <a href="AddProduct.html">Add Products</a><br><br>
  <a href="view1">View Products</a><br><br>
  <a href="Logout">Logout</a><br><br>
-</h1>
+</h1></div>
 
 </body>
 </html>

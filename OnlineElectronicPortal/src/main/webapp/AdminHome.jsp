@@ -5,21 +5,20 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Insert title here</title>
+<title>Admin Dashboard</title>
+<link rel="stylesheet" type="text/css" href="./style.css">
 </head>
 <body>
-<center>
-<h1>
- <%
- 
- AdminBean abean=(AdminBean)session.getAttribute("abean");
- 
- out.println("Welcome"+abean.getA_fname()+"<br><br>");
- 
- %>
- <a href="AddProduct.html">Add Products</a><br><br>
- <a href="view1">View Products</a><br><br>
- <a href="Logout">Logout</a>
-</h1>
+  <div class="dashboard">
+    <h1>
+      <%
+        AdminBean abean = (AdminBean)session.getAttribute("abean");
+        out.println("Welcome " + abean.getA_fname());
+      %>
+    </h1>
+    <a href="AddProduct.html">Add Products</a>
+    <a href="view1">View Products</a>
+    <a href="Logout">Logout</a>
+  </div>
 </body>
 </html>
